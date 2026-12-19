@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Pre-push for a repo with no checks of its own: only the one-branch rule.
+set -uo pipefail
+exec "$(git rev-parse --show-toplevel)/.githooks/main-only"
