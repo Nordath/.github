@@ -1,0 +1,36 @@
+name: Commit lint (reusable)
+
+# Shared by every Nordath repo: runs the canonical commit-msg hook on each commit a push or pull request adds.
+# Canonical copy: standards/commit-lint-reusable.yml in nordath-dev.
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  commit-messages:
+    name: Commit messages
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/checkout@v7
+        with:
+          repository: Nordath/.github
+          path: .nordath-standards
+          sparse-checkout: .githooks
+      - name: Check commit subjects
+        env:
+          BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+          HEAD: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
+        run: |
+          if [ -z "$BASE" ] || [ "$BASE" = "0000000000000000000000000000000000000000" ]; then RANGE="$HEAD~1..$HEAD"; else RANGE="$BASE..$HEAD"; fi
+          fail=0
+          for sha in $(git rev-list --no-merges "$RANGE"); do
+            git log -1 --format=%B "$sha" > "$RUNNER_TEMP/msg"
+            sh .nordath-standards/.githooks/commit-msg "$RUNNER_TEMP/msg" || { echo "  in commit $sha" >&2; fail=1; }
+          done
+          exit $fail
