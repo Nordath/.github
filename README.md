@@ -3,8 +3,8 @@
 <br />
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/nordath-icon-white.png">
-    <img src="assets/nordath-icon-black.png" alt=".github" width="140">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/nordath-logo-white.svg">
+    <img src="assets/nordath-logo-black.svg" alt=".github" width="220">
   </picture>
   <h3 align="center">.github</h3>
   <p align="center">Organisation profile and community files for Nordath.</p>
